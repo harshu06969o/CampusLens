@@ -1,0 +1,6 @@
+# ==========================================
+# CampusLens - Slim Streamlit Frontend Dependencies
+# ==========================================
+streamlit==1.68.0
+requests==2.34.2
+python-dotenv==1.2.4

@@ -1,0 +1,35 @@
+# ==========================================
+# CampusLens - Core Dependencies (Python 3.11)
+# ==========================================
+
+# Web Framework & API Backend
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+
+# Frontend UI
+streamlit==1.68.0
+pillow==13.0.0
+
+# LLM & RAG Orchestration
+langchain==0.3.30
+langchain-community==0.3.31
+langchain-core==0.3.86
+langchain-google-genai==2.1.12
+langchain-chroma==0.2.6
+langchain-astradb==1.1.0
+langchain-huggingface==0.3.1
+
+# Embeddings & Vector Storage
+sentence-transformers==6.3.0
+chromadb==1.5.9
+
+# Document Processing & Web Scraping
+beautifulsoup4==4.15.0
+requests==2.34.2
+pdfplumber==0.11.11
+pypdf==7.3.1
+
+# Environment & Utilities
+python-dotenv==1.2.4
+tqdm==4.70.1
