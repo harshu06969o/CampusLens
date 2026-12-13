@@ -333,7 +333,7 @@ MIT — use it, fork it, break it, learn from it. See [LICENSE](LICENSE) for det
 
 <div align="center">
 
-Built by [Harsh Kumar Chaturvedi](https://github.com/<harshu06969o>)
+Built by [Harsh Chaturvedi](https://github.com/<harshu06969o>)
 
 *cheers !!!*
 
