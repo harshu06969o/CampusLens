@@ -19,11 +19,11 @@ env/
 # ==========================================
 # Vector Databases & Local Stores
 # ==========================================
-vector_db/
 chroma_db/
 *.sqlite3
 vecto_db/
-backend/vector_db/
+!backend/vector_db/
+!backend/vector_db/**
 
 # ==========================================
 # Large Scraped Text Dumps & PDFs

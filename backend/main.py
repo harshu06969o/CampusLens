@@ -14,13 +14,10 @@ try:
 except ImportError:
     from langchain_community.vectorstores import Chroma  # type: ignore
 
-try:
-    from langchain_huggingface import HuggingFaceEmbeddings  # type: ignore
-except ImportError:
-    from langchain_community.embeddings import HuggingFaceEmbeddings  # type: ignore
-
+from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.documents import Document
+from langchain_core.embeddings import Embeddings
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
@@ -114,9 +111,23 @@ def health_check():
     }
 
 # --- 2. Setup the rest of the RAG pipeline (Embeddings and VectorDB) ---
-# Use the same embedding model used during data processing
-embedding_model = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-# embedding_model = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+class LocalONNXEmbeddings(Embeddings):
+    """Lightweight local ONNX embedding wrapper using ChromaDB's built-in MiniLM model."""
+
+    def __init__(self) -> None:
+        self._ef = DefaultEmbeddingFunction()
+
+    def embed_documents(self, texts: List[str]) -> List[List[float]]:
+        if not texts:
+            return []
+        return [list(map(float, v)) for v in self._ef(texts)]
+
+    def embed_query(self, text: str) -> List[float]:
+        return list(map(float, self._ef([text])[0]))
+
+
+# Use ChromaDB's built-in ONNX model (zero embedding API calls, zero PyTorch)
+embedding_model = LocalONNXEmbeddings()
 
 # Set up ChromaDB client to connect to your existing collection
 PERSIST_DIRECTORY = os.path.join(os.path.dirname(__file__), "vector_db")
@@ -131,9 +142,9 @@ vector_db = Chroma(
 
 
 def ensure_vector_store_populated() -> None:
-    """Auto-index notice metadata on startup if vector_db is empty (e.g. cloud deployment)."""
+    """Auto-index notice metadata on startup if vector_db is missing or empty."""
     try:
-        if vector_db._collection.count() > 0:
+        if os.path.exists(PERSIST_DIRECTORY) and vector_db._collection.count() > 0:
             return
     except Exception:
         return
